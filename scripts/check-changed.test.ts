@@ -140,6 +140,16 @@ describe("check:changed", () => {
     const imported = withSite({ deps: ["@upcomputer/marketing"] }, "@t3tools/web");
     assert.isFalse(decide([site], imported, false).outputs.site_only, "a package uses the site");
   });
+
+  it("tests the packages that read a changed package without declaring it, but not their readers", () => {
+    const packages = readWorkspace();
+    const client = decide(["packages/client-runtime/src/contractLabels.ts"], packages, false);
+    assert.include(client.affected, "t3");
+    assert.notInclude(client.affected, "@t3tools/computer-use-server");
+    const server = decide(["apps/server/src/config.ts"], packages, false);
+    assert.include(server.affected, "@t3tools/tasks-server");
+    assert.include(server.affected, "@t3tools/computer-use-server");
+  });
 });
 
 // Hooks export GIT_DIR and GIT_INDEX_FILE, and user config or the default

@@ -17,7 +17,7 @@ node scripts/check-branding.ts   # fails on any other regression; fix those by h
 ```
 
 Resolve merge conflicts in rebranded lines by taking upstream's side, then run the codemod. CI runs
-the check (`.github/workflows/branding.yml`), and so does the release preflight.
+the check (`.avrea/workflows/ci.yml`), and so does the release preflight.
 
 ## Strict by default
 
