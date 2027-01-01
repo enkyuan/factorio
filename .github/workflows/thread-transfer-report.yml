@@ -2,7 +2,7 @@ name: Thread Transfer Report
 
 on:
   workflow_run:
-    workflows: [Transfer Budget]
+    workflows: [CI]
     types: [completed]
 
 permissions:
